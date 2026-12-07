@@ -1,0 +1,29 @@
+/* Compact flat history and horizontal glass queue cards. */
+#home5 #dashboard>.mediaCard{flex:0 0 clamp(100px,10vw,143px)}
+#home5 #dashboard .mediaCard img,#home5 #dashboard .mediaCard img:not([src]){height:clamp(52px,10vh,85px);aspect-ratio: 4/3;object-fit:cover}
+#playlist .entry{padding:8px;gap:0}
+#playlist .cueQueueBody{display:flex;align-items:stretch;gap:10px}
+#playlist .cuePreview{position:relative;width:84px;aspect-ratio:1;flex:none;align-self:start;border-radius:6px;overflow:hidden;background:#22232a}
+#playlist .cuePreview img{width:100%;height:100%;object-fit:cover;border-radius:0}
+#playlist .cuePercent{position:absolute;bottom:5px;right:5px;background:transparent;color:#fff;padding:2px 5px;text-shadow:0 1px 3px #000,0 0 4px #000;font-size:10px;pointer-events:none;font-variant-numeric:tabular-nums}
+#playlist .cueDetails{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:space-between;align-items:stretch;gap:5px}
+#playlist .entryMain{flex:0 0 auto;min-width:0;max-width:100%;justify-content:flex-start;align-items:stretch}
+#playlist .cueQueueTitle{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;display:block}
+#playlist .cueQueueActions{flex-direction:row;justify-content:flex-end;align-self:flex-end;margin:0;gap:5px}
+#playlist .cueQueueActions button{padding:4px}
+#playerTop .primaryCaption{display:flex;min-width:0;max-width: min(180px,35%);flex:0 1 auto}
+#playerTop #tracks{font-size:11px;max-width:100%;min-width:0;width:auto;background:#101116a0;border:1px solid #ffffff20;padding:5px 8px;color:#eee;border-radius:6px}
+#playerTop #tracks:disabled{opacity:.7;cursor:default}
+#editorOpen.captionsOn{color:var(--accent)}
+#sessionInfo{display:none!important}
+#playScreen .queueActions{display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:5px}
+#playScreen .queueActions #search{flex:1 1 0;width:0;min-width:0;padding:6px 8px;font-size:11px;background:#ffffff06;border:1px solid #ffffff18;border-radius:7px}
+#playScreen .queueActions button{display:grid;place-items:center;width:29px;height:29px;flex:none;background:transparent;border:0;padding:4px;color:#c9cad0}
+#playScreen .queueActions button:hover{color:var(--accent)}
+#queueMenu .cueToggle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:8px 2px;cursor:pointer;color:#e4e4e8}
+#queueMenu .cueToggle input{order:2;appearance:none;width:30px;height:17px;border-radius:12px;background:#ffffff20;border:1px solid #ffffff20;position:relative;flex:none;cursor:pointer;margin:0}
+#queueMenu .cueToggle input:before{content:'';position:absolute;width:11px;height:11px;top:2px;left:2px;border-radius:50%;background:#ddd;transition:transform .15s}
+#queueMenu .cueToggle input:checked{background:var(--accent);border-color:var(--accent)}#queueMenu .cueToggle input:checked:before{transform:translateX(13px);background:white}
+#queueMenu .tools{border-top:1px solid #ffffff16;padding-top:8px;margin-top:6px}
+@supports (appearance:base-select){select option,select option:checked{background:transparent!important}select option:hover,select option:focus-visible{background:#ffffff10!important}select option::checkmark{order:2;margin-left:auto;color:var(--accent)}select option{display:flex;align-items:center;gap:8px}}
+@media(max-width:700px){#playlist .cuePreview{width:65px}#playerTop .primaryCaption{max-width:90px}#playerTop{gap:4px}}

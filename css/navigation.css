@@ -1,0 +1,12 @@
+/* V1.3: inset scrolling keeps the rounded glass shell clean. */
+#navMenu{overflow:hidden;padding:5px;display:block;max-height:calc(100dvh - 75px);}
+#navMenu .navMenuScroll{display:flex;flex-direction:column;gap:3px;max-height:calc(100dvh - 87px);overflow-y:auto;overflow-x:hidden;padding:7px 8px 7px 7px;scrollbar-width:thin;scrollbar-color:#e50935 transparent;}
+#navMenu .navMenuScroll::-webkit-scrollbar{width:3px;}
+#navMenu .navMenuScroll::-webkit-scrollbar-track{background:transparent;}
+#navMenu .navMenuScroll::-webkit-scrollbar-thumb{background:#e50935;border-radius:8px;}
+#navMenu .navMenuScroll>*{flex-shrink:0;min-width:0;}
+.homePlayActions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px;}
+#home5 .homePlayActions #quickStream{margin:0;}
+#home5 #returnPlayer{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid #ffffff24;border-radius:10px;background:#101116b8;color:#eee;backdrop-filter:blur(18px);font-weight:600;}
+#home5 #returnPlayer[hidden]{display:none!important;}
+#home5 #returnPlayer:hover{background:#ffffff12;}

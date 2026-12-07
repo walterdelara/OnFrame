@@ -1,0 +1,37 @@
+/* Dedicated edge-to-edge player. Home retains V5.3 layout. */
+body[data-screen=player]{margin:0;overflow:hidden;background:#000;min-height:0}
+body[data-screen=player] header.compactHeader,body[data-screen=player] #home5{display:none!important}
+body[data-screen=player] #playScreen{width:100%;height:100dvh;max-width:none;margin:0;padding:0;gap:0;grid-template-columns:minmax(0,1fr) clamp(250px,var(--side),40vw);grid-template-rows:minmax(0,1fr);overflow:hidden;background:#000}
+#playScreen .watch{min-height:0;min-width:0;height:100%;display:flex;flex-direction:column}
+body[data-screen=player] #stage{width:100%;height:100%;min-height:0;flex:1;aspect-ratio:auto!important;border:0;border-radius:0;box-shadow:none}
+#playScreen aside{height:100%;max-height:none;max-width:none;min-width:0;align-self:stretch;resize:none;border:0;border-left:1px solid #ffffff16;border-radius:0;padding:18px 14px;overflow:auto;background:#101116;color:#eee;box-shadow:none}
+body[data-screen=player].theater #playScreen,body[data-screen=player].focus #playScreen,body[data-screen=player].library-hidden #playScreen{grid-template-columns:minmax(0,1fr)}
+body[data-screen=player].focus #playScreen{display:grid}
+body[data-screen=player].mini #stage{position:fixed;inset:auto 16px 16px auto;width:min(480px,94vw);height:auto;aspect-ratio:16/9!important;z-index:20}
+#playerTop{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px 30px;background:linear-gradient(#000c,transparent);z-index:6;transition:opacity .2s; color:#fff}
+#playerTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-size:13px;font-weight:600}
+#stage.hide-controls #playerTop:not(:focus-within):not(:hover){opacity:0;pointer-events:none}
+#playerTop .playerIcon,#controls .playerIcon,#controls #play{display:inline-grid;place-items:center;width:34px;height:34px;padding:4px;border:0;border-radius:7px;background:transparent;color:#fff;flex:none}
+#playerTop .playerIcon:hover,#controls .playerIcon:hover,#controls #play:hover{background:#ffffff20}
+#controls{padding:30px 16px 12px;backdrop-filter:none;z-index:5}
+#controls .toolbar{gap:5px;flex-wrap:wrap;color:#fff}
+#controls .toolbar select{font-size:11px;padding:5px;max-width:120px}
+input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;height:18px;padding:0;border:0;vertical-align:middle;cursor:pointer;min-width:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#ffffff36;border-radius:10px}
+input[type=range]::-moz-range-track{height:3px;background:#ffffff36;border-radius:10px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:-3.5px;border:0}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--accent);border:0}
+#seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) 0 var(--progress,0%),#ffffff36 var(--progress,0%) 100%)}
+#seek::-moz-range-progress{height:3px;background:var(--accent);border-radius:10px}
+#seek{margin:0 0 2px;width:100%}
+.volumeGroup{display:flex;align-items:center;flex:none;gap:0}
+.volumeReveal{width:0;overflow:hidden;opacity:0;transition:width .18s,opacity .18s}
+.volumeGroup:hover .volumeReveal,.volumeGroup:focus-within .volumeReveal{width:82px;opacity:1}
+#controls #volume{width:72px;margin:0 5px}
+.queueHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.queueHead h3{margin:0;font-size:18px}.queueHead button{padding:3px 9px;font-size:20px;background:#ffffff08}
+.queueActions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}.queueActions button{padding:6px 8px;font-size:11px;background:#ffffff09}
+#queueMenu{padding:9px;margin:8px 0;background:#ffffff06;border:1px solid #ffffff16;border-radius:9px}#queueMenu>label{display:block;font-size:12px;margin:5px 0}#queueMenu .tools{margin-bottom:0}
+#advancedLoop{grid-column:1/-1;font-size:12px}#advancedLoop>button,#advancedLoop>select{margin:3px;font-size:12px}
+@media(hover:none){.volumeGroup.volume-open .volumeReveal{width:82px;opacity:1}}
+@media(max-width:700px){body[data-screen=player] #playScreen{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(120px,30dvh)}body[data-screen=player] #playScreen aside{border-left:0;border-top:1px solid #ffffff16;padding:10px}body[data-screen=player].theater #playScreen,body[data-screen=player].focus #playScreen,body[data-screen=player].library-hidden #playScreen{grid-template-rows:minmax(0,1fr)}#playerTop{padding:7px 8px 20px}#controls{padding:20px 8px 7px}#controls .playerIcon,#controls #play{width:28px;height:28px}#controls .toolbar{gap:3px}}
+body[data-screen=player] #video{position:absolute;inset:0;margin:auto}

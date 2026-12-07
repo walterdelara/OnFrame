@@ -1,0 +1,13 @@
+header.compactHeader{background:rgba(12,13,18,.48)!important;backdrop-filter:blur(22px) saturate(145%)}
+#navMenu,.accountGlass{background:rgba(12,13,17,.63)!important;backdrop-filter:blur(28px) saturate(140%);border:1px solid #ffffff20;box-shadow:0 14px 44px #0007;color:#eee}
+#navMenu #profile5[hidden],.accountGlass[hidden]{display:none!important}
+.accountDivider{height:1px;background:#ffffff15;margin:6px 4px}
+#navMenu #accountRow,.accountGlass button{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;border:0;background:transparent;padding:9px;border-radius:9px;color:inherit;font-size:13px}
+.accountGlass button:hover,#navMenu #accountRow:hover{background:#ffffff13}
+.accountAvatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#ae1238,#e50935);font-size:11px;color:white;flex:none;font-weight:650;letter-spacing:.2px}
+.accountName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.accountArrow{margin-left:auto;color:#c2c2ca;flex:none}
+.accountGlass{position:fixed;z-index:90;width:230px;border-radius:13px;padding:6px;overflow:auto;max-height:calc(100dvh - 20px)}
+#accountSwitch{width:245px;z-index:91}.accountGlass .accountAdd{border-top:1px solid #ffffff15;border-radius:0;margin-top:4px;padding-top:12px}.accountAdd svg{flex:none}
+
+#accountCard #settingsBtn{display:flex;width:100%;height:auto;justify-content:flex-start;gap:10px;padding:9px;place-items:initial;align-items:center} #accountCard #settingsBtn svg{flex:none;width:18px;height:18px}
