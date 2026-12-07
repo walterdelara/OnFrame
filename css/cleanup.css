@@ -1,0 +1,15 @@
+/* Match the existing subtitle/playlist smoked glass surface; portal permits real background blur. */
+.accountGlass{background:rgba(12,13,16,.93)!important;backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);border:1px solid #ffffff24;box-shadow:0 12px 36px #0008;box-sizing:border-box;max-width:calc(100vw - 16px)}
+.accountGlass .accountCheck{color:var(--accent)}
+#home5 #returnPlayer{display:inline-flex!important}
+/* Preserve native select interaction while displaying a predictable ellipsis label. */
+.captionSelectClip{position:relative;display:block;min-width:0;max-width:100%;width:100%}
+#playerTop .primaryCaption{width:clamp(85px,18vw,180px);flex:0 1 auto;min-width:0}
+#playerTop #tracks,#subtitlePopover #tracks2{width:100%;min-width:0;max-width:100%;padding-right:24px;color:transparent!important;appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.captionSelectClip select option{color:#f5f5f7!important}
+.captionSelectLabel{position:absolute;left:8px;right:24px;top:50%;transform:translateY(-50%);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;color:#eee;font-size:11px;line-height:1.3}
+.captionSelectClip:after{content:'';position:absolute;right:10px;top:50%;width:6px;height:6px;border-right:1.5px solid #a9aab4;border-bottom:1.5px solid #a9aab4;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@supports (appearance:base-select){#playerTop #tracks,#subtitlePopover #tracks2{appearance:base-select}#tracks::picker-icon,#tracks2::picker-icon{display:none}#tracks::picker(select),#tracks2::picker(select){max-width:min(360px,90vw)}#tracks option,#tracks2 option{max-width:100%;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}#tracks option::checkmark,#tracks2 option::checkmark{float:right;margin-left:8px}}
+#playerTitle{flex:1 1 0;min-width:0}
+@media(max-width:700px){#playerTop .primaryCaption{width:90px;max-width:90px}}
+#settings #shortcuts{grid-column:1/-1;justify-self:start}
