@@ -11,7 +11,7 @@ Open `index.html` in a compatible browser, or deploy as a static website. No ins
 Import the GitHub repository. Choose Other as framework, repository root as root directory, no build or install command, and `.` as output directory. Use a consistent HTTPS production URL for folder permission testing.
 
 ## Limitations
-Persistent folder access depends on browser support and permission. Hosted application files require internet to load unless cached; local video playback is independent of network speed. No service worker or PWA support added in this branding release.
+Persistent folder access depends on browser support and permission. Hosted application files require internet for the first successful offline setup; subsequent launches can use the service worker cache. Local video playback is independent of network speed.
 
 ## V1.6 — Media access
 New visitors without a saved queue see an optional media-access dialog. Existing users can open it from Menu → Media access. Supported browsers open their native read-only folder picker. Other browsers offer temporary file selection; Restore videos lets the user reselect the original files and match saved queue entries by filename, size and last-modified time. Files that have changed may need to be imported again using Quick Play. No video bytes are persisted. Existing browser storage keys are retained. Permission duration is controlled by the browser.
@@ -34,3 +34,10 @@ Validation: 22 targeted assertions passed across two isolated Chromium runs with
 - Settings controls, spacing and scrollbars are normalized; basic playback controls precede advanced segment tools.
 - Existing storage keys and runtime dependencies are unchanged.
 - Testing: isolated Chromium with all network requests blocked; 47 targeted checks (including 24 layout checks across three viewport widths), generated local video playback/resume and keyboard editing passed. JavaScript syntax and ZIP integrity checked. Real browser folder-permission persistence, direct file:// launch, Vercel deployment, and comprehensive regressions were not tested in this update.
+
+## Offline launch (PWA)
+- Visit the deployed HTTPS site online once and allow the application cache to finish installing. The console reports `OnFrame: offline application is ready.` when the worker controls the page.
+- After that, the same URL can be reopened offline, including after closing the tab, while the browser retains site data. Supported browsers may also offer Install app or Add to Home Screen.
+- Only the application shell (HTML, CSS, JavaScript, manifest, icons) is cached. No video or subtitle files are added to the service worker cache. Temporary media files may need to be selected again after relaunch; persistent folder access remains browser-dependent.
+- For subsequent releases, change `CACHE_VERSION` in `sw.js` and keep `APP_FILES` in sync with the application files. The browser checks the worker for updates online. A complete new cache is installed before activation; close all OnFrame tabs/windows and reopen to switch versions without interrupting playback. Do not clear site data to update, as that can remove local history/settings.
+- HTTPS (or localhost for development) is required. Offline access is not guaranteed in private browsing or after browser storage eviction. A first-ever visit still needs a connection.
