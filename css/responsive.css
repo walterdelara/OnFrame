@@ -1,0 +1,107 @@
+/* Small-screen layout overrides only. Keep the desktop presentation unchanged. */
+@media (max-width:850px) {
+  body[data-screen=home]{overflow-y:auto}
+  body[data-screen=home] #home5{height:auto;min-height:calc(100dvh - 54px);grid-template-rows:minmax(min-content,1fr) auto;overflow:visible;gap:0;padding:0}
+  #home5 .hero5{padding:28px 16px!important;min-width:0}
+  #home5 .hero5>div:first-child{min-width:0;overflow-wrap:anywhere}
+  #home5 .library{min-height:135px;padding:12px 14px}
+  #dashboard{min-height:100px}
+  #home5 .homePlayActions{max-width:100%}
+  #navMenu{max-width:calc(100vw - 24px);left:12px}
+  body[data-screen=player] #playScreen{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(115px,25dvh,220px);height:100dvh}
+  body[data-screen=player] #playScreen aside{min-height:0;border-left:0;border-top:1px solid #ffffff16;padding:10px;overscroll-behavior:contain}
+  body[data-screen=player].theater #playScreen,body[data-screen=player].focus #playScreen,body[data-screen=player].library-hidden #playScreen{grid-template-rows:minmax(0,1fr)}
+  #playerTop{gap:4px;padding:6px 8px 24px}
+  #playerTop .spacer{display:none}
+  #playerTop .playerIcon,#controls .playerIcon,#controls #play{width:38px;height:38px}
+  #playerTop .primaryCaption{width:clamp(65px,24vw,125px);max-width:35%}
+  #controls{padding:24px 8px 8px}
+  #controls .toolbar{gap:3px;min-width:0;justify-content:flex-start}
+  #controls .toolbar #time{white-space:nowrap;flex:1 0 auto;text-align:left}
+  #controls #seek{height:24px;margin-bottom:1px}
+  #controls .volumeReveal{max-width:72px}
+  #controls #volume{width:62px}
+  #subtitlePopover{top:48px;right:8px;max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+  #queueMenu{max-height:calc(100dvh - 55px);overflow-y:auto}
+  #playScreen .queueActions button{width:36px;height:36px}
+  #playlist .cueQueueActions button{min-width:34px;min-height:34px}
+  #subtitle,#subtitle2{overflow-wrap:anywhere}
+  body[data-screen=player].mini #stage{width:min(480px,calc(100vw - 16px));inset:auto 8px 8px auto}
+  #stage:fullscreen{width:100vw!important;height:100dvh!important;inset:0!important}
+  #editor .tools{flex-wrap:wrap}
+  #editor input,#editor select,#mediaEdit5 input,#mediaEdit5 textarea{max-width:100%;min-width:0}
+  #editRows{overflow-x:auto}
+}
+/* Landscape phones: keep the video wide and leave a scrollable queue alongside it. */
+@media (max-width:950px) and (orientation:landscape) and (max-height:550px) {
+  body[data-screen=player] #playScreen{grid-template-columns:minmax(0,1fr) clamp(150px,30vw,260px);grid-template-rows:minmax(0,1fr)}
+  body[data-screen=player] #playScreen aside{border-top:0;border-left:1px solid #ffffff16;min-height:0;overflow:auto}
+  body[data-screen=player].theater #playScreen,body[data-screen=player].focus #playScreen,body[data-screen=player].library-hidden #playScreen{grid-template-columns:minmax(0,1fr)}
+  #subtitlePopover{max-height:calc(100dvh - 70px);overflow:auto}
+}
+/* Narrow screens: settings tabs scroll horizontally, leaving the whole width for controls. */
+@media (max-width:600px) {
+  #settings .settingsShell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #settings .settingsNav{flex-direction:row;overflow-x:auto;overflow-y:hidden;scrollbar-gutter:auto;border-right:0;border-bottom:1px solid #ffffff12;padding:6px 8px;margin:0;gap:4px}
+  #settings .settingsNav button{white-space:nowrap;min-height:38px;padding:8px 10px;font-size:12px}
+  #settings .settingsContent{margin:0;padding:14px 12px;scrollbar-gutter:auto}
+  #settings .settingsgrid label.settingToggle{overflow-wrap:anywhere}
+  #settings .dialoghead h2{font-size:18px}
+  #home5 .hero5 h1{font-size:clamp(24px,7vw,32px)}
+  #home5 .hero5 p{max-width:100%}
+  #home5 .homePlayActions button{max-width:100%;white-space:normal}
+}
+@media (max-width:360px) {
+  #playerTop .playerIcon,#controls .playerIcon,#controls #play{width:34px;height:36px}
+  #playerTop .primaryCaption{max-width:72px}
+  #controls .toolbar{gap:2px}
+  #controls .toolbar #time{font-size:11px}
+  #playScreen .queueActions{gap:2px}
+}
+/* Queue cards use the whole row, while action buttons keep their own behavior. */
+#playlist .entry{cursor:pointer}
+#playlist .entry:hover{border-color:#ffffff45}
+#playlist .entry.active:hover{border-color:var(--accent)}
+#playlist .entry:focus-within{outline:1px solid var(--accent);outline-offset:1px}
+#mobileQueueToggle{display:none!important}
+/* Group mode buttons on the right; expanding volume never consumes toolbar width. */
+#stage .toolbar .viewControls{display:flex;align-items:center;justify-content:flex-end;flex:none;gap:inherit;margin-left:auto;max-width:100%}
+#controls .volumeGroup{position:relative}
+#controls .volumeReveal{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:96px;max-width:none;height:34px;padding:5px 7px;display:flex;align-items:center;justify-content:center;background:#14151de8;border:1px solid #ffffff26;border-radius:8px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s;z-index:10}
+#controls .volumeGroup:hover .volumeReveal,#controls .volumeGroup:focus-within .volumeReveal,#controls .volumeGroup.volume-open .volumeReveal{width:96px;max-width:none;opacity:1;visibility:visible;pointer-events:auto}
+#controls #volume{width:80px;margin:0}
+/* Wider CC panel, both subtitle tracks live inside it. */
+#subtitlePopover{width:min(460px,calc(100% - 16px));right:8px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding:18px;max-height:calc(100dvh - 65px);overflow:auto}
+#subtitlePopover h3{font-size:14px}
+#subtitlePopover label{font-size:12px}
+#subtitlePopover .captionSelectClip select{width:100%;min-width:0;max-width:100%;padding:9px 26px 9px 8px;color:transparent!important;appearance:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#subtitlePopover .captionSelectLabel{font-size:12px}
+@supports (appearance:base-select){#subtitlePopover .captionSelectClip select{appearance:base-select}}
+@media (max-width:850px), (max-width:950px) and (orientation:landscape) and (max-height:550px){
+ body[data-screen=player] #playScreen{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100dvh}
+ body[data-screen=player] #playScreen #upNextPanel{display:none;position:absolute;inset:54px 8px auto auto;width:min(350px,calc(100% - 16px));height:auto;max-height:calc(100% - 125px);overflow:auto;overscroll-behavior:contain;z-index:25;padding:12px;border:1px solid #ffffff24;border-radius:12px;background:rgba(12,13,16,.96);box-shadow:0 12px 36px #0008}
+ body[data-screen=player] #playScreen #stage.mobile-queue-open #upNextPanel{display:block}
+ #playerTop #mobileQueueToggle{display:inline-grid!important}
+ #stage.mobile-queue-open #playerTop,#stage.mobile-queue-open #controls{opacity:1!important;pointer-events:auto!important;transform:none!important}
+ #playerTop:has(#subtitlePopover:not([hidden])) #mobileQueueToggle{opacity:1}
+ #controls .toolbar #time{flex:0 1 auto;white-space:nowrap}
+ #stage .toolbar .viewControls{margin-left:auto;gap:2px}
+ #subtitlePopover{top:50px;right:8px;max-height:calc(100dvh - 65px);padding:14px;gap:12px}
+}
+@media(max-width:420px){
+ #controls .toolbar{display:grid;grid-template-columns:repeat(4,max-content) minmax(0,1fr);gap:3px;align-items:center}
+ #controls .toolbar #time{justify-self:end;font-size:11px}
+ #stage .toolbar .viewControls{grid-column:1/-1;justify-self:end;margin-left:0}
+}
+@media(max-width:360px){#subtitlePopover{grid-template-columns:minmax(0,1fr);gap:12px}#subtitlePopover .cueSubRight{border-left:0;border-top:1px solid #ffffff18;padding:10px 0 0}}
+#settings #embeddedAudio[hidden],#settings label[hidden]{display:none!important}
+/* V3: consistent play/pause glyphs and isolated mobile controls. */
+#controls #play svg{width:20px;height:20px;display:block;flex:none}
+body[data-screen=home] #playScreen, #playScreen[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media (max-width:850px), (max-width:950px) and (orientation:landscape) and (max-height:550px){
+ body[data-screen=player] #playScreen #stage #upNextPanel{background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);border:1px solid #ffffff26;box-shadow:0 12px 36px #0009}
+ #controls .volumeGroup .volumeReveal,#controls .volumeGroup:hover .volumeReveal,#controls .volumeGroup:focus-within .volumeReveal{width:38px;height:124px;max-width:none;padding:0;opacity:0;visibility:hidden;pointer-events:none;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ #controls .volumeGroup.volume-open .volumeReveal{width:38px;height:124px;opacity:1;visibility:visible;pointer-events:auto}
+ #controls .volumeGroup .volumeReveal #volume{position:absolute;left:50%;top:50%;width:104px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);touch-action:none}
+ #stage:has(.volumeGroup.volume-open) #controls{opacity:1!important;pointer-events:auto!important;transform:none!important}
+}

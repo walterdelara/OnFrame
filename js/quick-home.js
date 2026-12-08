@@ -4,8 +4,7 @@ function quickHomeImport(files){
  const subs=files.filter(f=>/\.(srt|vtt|ass|ssa)$/i.test(f.name));
  if(!videos.length){$('homeStatus').textContent='Choose a local video file to start playback.';return;}
  addVideos(videos);
- const f=videos[0],key=JSON.stringify([f.name,f.size,f.lastModified]);
- const i=playlist.findIndex(x=>x.key===key);
+ const i=findVideoIndex(videos[0]);
  if(i>=0){load(i);if(subs.length)addSubs(subs);}
 }
 (()=>{
